@@ -1,0 +1,15 @@
+{
+  "currency": "EUR",
+  "units": "mm",
+  "pieces": [
+    { "id": "upper", "asset": "/models/upper.glb" },
+    { "id": "sole", "asset": "/models/sole.glb" },
+    { "id": "laces", "asset": "/models/laces.glb" }
+  ],
+  "variants": [
+    { "id": "classic", "name": "Classic", "priceEur": 89 },
+    { "id": "midnight", "name": "Midnight", "priceEur": 99 },
+    { "id": "sand", "name": "Sand", "priceEur": 94 },
+    { "id": "racer", "name": "Racer", "priceEur": 119 }
+  ]
+}
