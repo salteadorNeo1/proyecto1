@@ -1,0 +1,79 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"$(git rev-parse --show-toplevel)/.codex/hooks/session_start.py\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& java (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/session_start.java')\"",
+            "statusMessage": "Cargando contexto de CustomSneakers",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Shell|PowerShell|shell_command|functions.shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"$(git rev-parse --show-toplevel)/.codex/hooks/guard_bash.py\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& python (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/guard_bash.py')\"",
+            "statusMessage": "Validando comando de shell",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"$(git rev-parse --show-toplevel)/.codex/hooks/inject_conventions.py\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& python (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/inject_conventions.py')\"",
+            "statusMessage": "Validando prompt e inyectando convenciones",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"C:/Users/carlo/codex_curso/tema7/proyecto1/.codex/hooks/mark_turn_start.py\"",
+            "commandWindows": "py -3 .codex/hooks/mark_turn_start.py",
+            "statusMessage": "Marcando el inicio del turno",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"C:/Users/carlo/codex_curso/tema7/proyecto1/.codex/hooks/notify_done.py\"",
+            "commandWindows": "py -3 .codex/hooks/notify_done.py",
+            "statusMessage": "Anunciando el fin del turno",
+            "timeout": 35
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"$(git rev-parse --show-toplevel)/.codex/hooks/format_after_edit.py\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& py -3 (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/format_after_edit.py')\"",
+            "statusMessage": "Formateando archivos modificados",
+            "timeout": 25
+          }
+        ]
+      }
+    ]
+  }
+}

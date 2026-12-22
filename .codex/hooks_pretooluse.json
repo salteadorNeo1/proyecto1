@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"$(git rev-parse --show-toplevel)/.codex/hooks/session_start.py\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& python (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/session_start.py')\"",
+            "statusMessage": "Cargando contexto de CustomSneakers",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Shell|PowerShell|shell_command|functions.shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/env python \"$(git rev-parse --show-toplevel)/.codex/hooks/guard_bash.py\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& python (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/guard_bash.py')\"",
+            "statusMessage": "Validando comando de shell",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

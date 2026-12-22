@@ -1,0 +1,14 @@
+{
+    "session_id": "01a29c88-c0d8-7780-8072-a2fd89c39e14",
+    "turn_id": "01a29c8a-7fc1-7fa3-8e2b-df334781ddb1",
+    "transcript_path": "C:\\Users\\carlo\\.codex\\sessions\\2026\\12\\22\\rollout-2026-12-22T07-55-37-01a29c88-c0d8-7780-8072-a2fd89c39e14.jsonl",
+    "cwd": "C:\\Users\\carlo\\codex_curso\\tema7\\proyecto1",
+    "hook_event_name": "PreToolUse",
+    "model": "gpt-6-luna",
+    "permission_mode": "default",
+    "tool_name": "Bash",
+    "tool_input": {
+        "command": "npm.cmd test; npm.cmd run build"
+    },
+    "tool_use_id": "exec-02dc8d97-e181-4169-8d38-4cd20a208fe0"
+}
