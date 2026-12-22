@@ -1,3 +1,18 @@
 [mcp_servers.playwright]
 command = "npx"
 args = ["@playwright/mcp@latest"]
+
+# El token granular de GitHub se configura localmente en GITHUB_CODEX.
+# No guardes el valor del token en este repositorio.
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_CODEX"
+
+enabled = true
+required = false
+
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+default_tools_approval_mode = "prompt"
+
+http_headers = { "X-MCP-Toolsets" = "repos,issues,pull_requests", "X-MCP-Readonly" = "false" }
