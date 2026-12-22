@@ -2,6 +2,16 @@
 command = "npx"
 args = ["@playwright/mcp@latest"]
 
+[mcp_servers.sqlite]
+command = "node"
+cwd = "C:/Users/carlo/codex_curso/tema7/proyecto1"
+args = ["./node_modules/mcp-sqlite/mcp-sqlite-server.js", "./data/custom-sneakers.sqlite"]
+enabled = true
+required = false
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+default_tools_approval_mode = "prompt"
+
 # El token granular de GitHub se configura localmente en GITHUB_CODEX.
 # No guardes el valor del token en este repositorio.
 [mcp_servers.github]

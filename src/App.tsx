@@ -55,7 +55,6 @@ const parts: { id: PartId; label: string; detail: string }[] = [
 ];
 
 const sizes = [38, 39, 40, 41, 42, 43, 44, 45];
-const cartStorageKey = "customsneakers:cart";
 const price = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: variantsData.currency,
@@ -69,23 +68,13 @@ function getVariant(variantId: string) {
   );
 }
 
-function readCart(): CartItem[] {
-  try {
-    const stored = window.localStorage.getItem(cartStorageKey);
-    if (!stored) return [];
-    const parsed: unknown = JSON.parse(stored);
-    return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
-  } catch {
-    return [];
-  }
-}
-
 export default function App() {
   const [variantId, setVariantId] = useState("classic");
   const [selectedPart, setSelectedPart] = useState<PartId>("upper");
   const [colors, setColors] = useState<PartColors>(presets.classic);
   const [size, setSize] = useState(42);
-  const [cartItems, setCartItems] = useState<CartItem[]>(readCart);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [cartNotice, setCartNotice] = useState("");
@@ -98,8 +87,32 @@ export default function App() {
   );
 
   useEffect(() => {
-    window.localStorage.setItem(cartStorageKey, JSON.stringify(cartItems));
-  }, [cartItems]);
+    let active = true;
+    fetch("/api/cart")
+      .then((response) => {
+        if (!response.ok) throw new Error("No se pudo cargar la bolsa");
+        return response.json() as Promise<CartItem[]>;
+      })
+      .then((items) => {
+        if (!active) return;
+        setCartItems(items);
+        setCartLoaded(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setCartNotice("No se pudo conectar con la base de datos");
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!cartLoaded) return;
+    fetch("/api/cart", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cartItems),
+    }).catch(() => setCartNotice("No se pudo guardar la bolsa"));
+  }, [cartItems, cartLoaded]);
 
   useEffect(() => {
     if (!cartNotice) return undefined;
